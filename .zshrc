@@ -40,3 +40,8 @@ alias ta="tmux a"
 alias tnew="tmux new-session -t"
 alias tls="tmux ls"
 alias tk="tmux kill-session -t"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/bruno/.local/bin:$PATH"
+export PATH="/home/bruno/.local/bin:$PATH"
