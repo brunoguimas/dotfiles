@@ -31,7 +31,7 @@ bindsym $mod+v exec copyq show
 bindsym $mod+w exec app.zen_browser.zen
 bindsym $mod+e exec nautilus
 # bindsym $mod+d exec --no-startup-id dmenu_run
-bindsym $mod+d exec rofi -show drun -show-icons
+bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/drun.rasi
 bindsym $mod+period exec --no-startup-id emojify
 bindsym $mod+Ctrl+k exec pkill picom
 bindsym $mod+Shift+t exec i3-msg sticky toggle
@@ -48,6 +48,7 @@ bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
 
 # Media player controls
 bindsym $mod+Shift+p exec ~/.config/i3/scripts/mediactl.sh play-pause
+bindsym $mod+Shift+q exec rofi -show menu -modi "menu:~/.config/rofi/scripts/rofi-power-menu" -theme ~/.config/rofi/power-menu.rasi
 
 bindsym XF86AudioPlay exec ~/.config/i3/scripts/mediactl.sh play-pause
 bindsym XF86AudioNext exec ~/.config/i3/scripts/mediactl.sh next

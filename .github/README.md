@@ -21,7 +21,7 @@ $ sudo pacman -S git yadm
 
 Clone the repository:
 ```bash
-$ yadm clone https://github.com/fenikiss/dotfiles.git
+$ yadm clone https://github.com/brunoguimas/dotfiles.git
 ```
 You will be asked to 'bootstrap' this repository, just type 'y'.
 
@@ -47,7 +47,7 @@ $ sudo pacman -Sy curl
 
 Download and run:
 ```bash
-$ bash <(curl -sL bit.ly/fenikiss-arch-install)
+$ bash <(curl -sL bit.ly/brunoguimas-arch-install)
 ```
 
 ## Caution

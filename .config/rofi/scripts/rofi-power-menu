@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+
+set -e
+set -u
+
+# Opções principais
+all=(shutdown reboot suspend hibernate logout lockscreen)
+show=("${all[@]}")
+
+declare -A texts
+texts[lockscreen]="Lock Screen"
+texts[logout]="Log Out"
+texts[suspend]="Suspend"
+texts[hibernate]="Hibernate"
+texts[reboot]="Reboot"
+texts[shutdown]="Shut Down"
+
+declare -A icons
+icons[lockscreen]="\Uf033e"
+icons[logout]="\Uf0343"
+icons[suspend]="\Uf04b2"
+icons[hibernate]="\Uf02ca"
+icons[reboot]="\Uf0709"
+icons[shutdown]="\Uf0425"
+icons[cancel]="\Uf0156"
+
+declare -A actions
+actions[lockscreen]="loginctl lock-session ${XDG_SESSION_ID-}"
+actions[logout]="loginctl terminate-session ${XDG_SESSION_ID-}"
+actions[suspend]="systemctl suspend"
+actions[hibernate]="systemctl hibernate"
+actions[reboot]="systemctl reboot"
+actions[shutdown]="systemctl poweroff"
+
+# Ações que exigem confirmação
+confirmations=(reboot shutdown logout hibernate)
+
+function write_message {
+    echo -e "$1   $2"
+}
+
+# 1. Se nenhum argumento foi passado: Exibe o menu principal
+if [ $# -eq 0 ]; then
+    echo -e "\0no-custom\x1ftrue"
+    echo -e "\0markup-rows\x1ftrue"
+    echo -e "\0prompt\x1fPower Menu"
+
+    for entry in "${show[@]}"; do
+        write_message "${icons[$entry]}" "${texts[$entry]}"
+    done
+    exit 0
+fi
+
+# 2. Quando o usuário clica em uma opção:
+selection="$*"
+
+for entry in "${all[@]}"; do
+    msg=$(write_message "${icons[$entry]}" "${texts[$entry]}")
+    confirm_yes=$(write_message "${icons[$entry]}" "Yes, ${texts[$entry]}")
+    confirm_no=$(write_message "${icons[cancel]}" "No, cancel")
+
+    # Se a seleção foi uma opção do menu principal
+    if [ "$selection" = "$msg" ]; then
+        needs_confirm=false
+        for c in "${confirmations[@]}"; do
+            if [ "$entry" = "$c" ]; then
+                needs_confirm=true
+                break
+            fi
+        done
+
+        if [ "$needs_confirm" = true ]; then
+            # Atualiza a mesma janela do Rofi solicitando confirmação
+            echo -e "\0prompt\x1fAre you sure?"
+            echo -e "$confirm_yes"
+            echo -e "$confirm_no"
+            exit 0
+        else
+            ${actions[$entry]}
+            exit 0
+        fi
+    fi
+
+    if [ "$selection" = "$confirm_yes" ]; then
+        ${actions[$entry]}
+        exit 0
+    fi
+
+    if [ "$selection" = "$confirm_no" ]; then
+        exit 0
+    fi
+done
+
+exit 1
